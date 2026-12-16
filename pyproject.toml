@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-review-checklist"
+version = "0.1.0"
+description = "A review checklist packet and Stop-hook gate for AI-agent-written diffs. No index, no model calls."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+authors = [{ name = "NHTanvir" }]
+keywords = ["ai-agents", "code-review", "claude-code", "codex-cli", "gemini-cli", "git"]
+
+[project.scripts]
+agent-review-checklist = "agent_review_checklist.cli:main"
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.7", "mypy==2.4.1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_review_checklist"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
